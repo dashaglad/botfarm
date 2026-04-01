@@ -12,20 +12,20 @@ services:
     volumes:
       - postgres_data:/var/lib/postgresql/data
 
-#  db_tests:
-#    image: postgres:15
-#    container_name: botfarm_db_tests
-#    restart: always
-#    environment:
-#      POSTGRES_USER: ${POSTGRES_USER:-postgres}
-#      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-postgres}
-#      POSTGRES_DB: ${POSTGRES_DB_TEST:-botfarm_test}
-#    ports:
-#      - "${POSTGRES_TEST_HOST_PORT:-5433}:5432"
-#    volumes:
-#      - postgres_data_tests:/var/lib/postgresql/data
-#    profiles:
-#      - tests
+  db_tests:
+    image: postgres:15
+    container_name: botfarm_db_tests
+    restart: always
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-postgres}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-postgres}
+      POSTGRES_DB: ${POSTGRES_DB_TEST:-botfarm_test}
+    ports:
+      - "${POSTGRES_TEST_HOST_PORT:-5433}:5432"
+    volumes:
+      - postgres_data_tests:/var/lib/postgresql/data
+    profiles:
+      - tests
 
   app:
     build: .
@@ -40,22 +40,22 @@ services:
     volumes:
       - .:/app
 
-#  tests:
-#    build: .
-#    container_name: botfarm_tests
-#    command: pytest
-#    working_dir: /app
-#    depends_on:
-#      - db_tests
-#    env_file:
-#      - .env
-#    environment:
-#      PYTHONPATH: /app
-#      DATABASE_URL: ${DATABASE_URL_TEST}
-#    volumes:
-#      - .:/app
-#    profiles:
-#      - tests
+  tests:
+    build: .
+    container_name: botfarm_tests
+    command: pytest
+    working_dir: /app
+    depends_on:
+      - db_tests
+    env_file:
+      - .env
+    environment:
+      PYTHONPATH: /app
+      DATABASE_URL: ${DATABASE_URL_TEST}
+    volumes:
+      - .:/app
+    profiles:
+      - tests
 
 volumes:
   postgres_data:
